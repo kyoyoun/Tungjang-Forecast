@@ -1,0 +1,457 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>텅장예보 v2.5.1 · 대학생 생활비 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#182640;font:16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}header{background:white;border-bottom:1px solid #e5eaf3}nav,main{max-width:1100px;margin:auto;padding:0 24px}nav,.row,.actions,.brand,summary{display:flex;align-items:center;gap:12px}nav,.row,summary{justify-content:space-between}nav{height:72px}.brand{font-size:22px;letter-spacing:-1.4px;font-weight:900;gap:6px}.brand span{font-size:13px;background:#e7efff;color:#325bcd;padding:1px 7px;border-radius:8px;letter-spacing:0}button,input,select{font:inherit;letter-spacing:inherit;color:inherit;border:1px solid #d6deeb;border-radius:11px;background:white;padding:10px 14px;min-width:0}button,select,summary{cursor:pointer;font-weight:700;font-size:14px}button:hover,select:hover{filter:brightness(.965)}.primary{background:#315fe5;border-color:#315fe5;color:white}.plain{color:#51617b;border:none;background:none;padding:8px}.actions{gap:8px;flex-wrap:wrap}main{padding-bottom:46px}.intro{margin:34px 0 20px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,32px);letter-spacing:-.06em}h2{font-size:20px;letter-spacing:-.05em}.muted,small,footer{color:#596984;font-size:14px}.muted{margin-top:4px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card,.panel,details{border-radius:22px;border:1px solid #e2e7f1;padding:24px 28px;background:white;box-shadow:0 4px 12px #1c355304}.card{position:relative;overflow:hidden;background:linear-gradient(117deg,#fff2ee,#ffe6de);border-color:#f9dbd3;--ink:#bc412a}.good{background:linear-gradient(117deg,#edf4ff,#daeaff);border-color:#d2e2fb;--ink:#2457bf}.warn{background:#fff3cf;--ink:#8e5500}.card strong{display:block;font-size:clamp(22px,2vw,28px);letter-spacing:-.055em;margin:13px 0 4px;color:var(--ink)}.card p{font-size:15px}.card small{display:block;margin-top:8px;color:#3d4d66}.card>div{position:relative;z-index:1}.weather{position:absolute;width:26%;right:4%;top:12%}.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.tag:before{content:"";width:11px;height:11px;background:#ea6958;border-radius:50%}.alt:before{background:#3466ea}.split{margin:16px 0 0;padding-top:14px;border-top:1px solid #293d641f;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}.panel,details{margin-top:18px}select{appearance:none;padding-right:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%2356637b' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center}.plot{position:relative;margin-top:15px}#chart svg{display:block;width:100%;height:254px}#tip{position:absolute;top:5px;background:#142544ef;color:white;padding:11px 14px;font-size:14px;border-radius:12px;pointer-events:none}.legend{display:flex;gap:16px;align-items:center}.legend .tag{color:#45536d}.legend .tag:before{height:4px;width:18px;border-radius:3px}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 0;padding:12px 16px;border-radius:13px;background:#f3f6fc;font-size:14px}.bar label{display:flex;gap:8px;align-items:center}.bar input{width:120px;padding:7px}.bar b{color:#2853bf}summary{font-size:17px;list-style:none}summary:after{content:'＋'}details[open] summary:after{content:'−'}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{text-align:right;padding:12px 4px;border-bottom:1px solid #e5eaf3;font-variant-numeric:tabular-nums}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}td:nth-child(2){overflow-wrap:anywhere}th{color:#586884}.negative{color:#bf3f2c;font-weight:700}footer{margin:20px 0;text-align:center}dialog{border:0;padding:24px;border-radius:22px;width:min(720px,96%);color:inherit;max-height:90dvh}dialog::backdrop{background:#11213c77}label{display:grid;gap:4px;font-size:14px;font-weight:600}form input,form select{width:100%;font-size:16px;padding:9px}form select{padding-right:32px}.grid,.entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px}.entry{grid-template-columns:1fr 1fr 1fr 1fr 34px;align-items:end;background:#f4f6fb;border-radius:12px;padding:12px}.entry button{padding:10px 0}.sticky{position:sticky;bottom:-24px;background:white;padding:16px 0;border-top:1px solid #eee}.sticky button{flex:1}li{margin:12px 0}#error{color:#bb3726}#desc{margin-bottom:14px}
+@media(max-width:900px){.cards{gap:12px}.card,.panel,details{padding:20px}.weather{width:21%;top:5%}.intro{align-items:start;flex-direction:column}.card strong{font-size:21px}.split{gap:7px 15px}}
+@media(max-width:700px){nav,main{padding-inline:14px}nav{height:60px}.intro{margin:20px 0 14px}.cards{grid-template-columns:1fr}.weather{width:75px;top:7%;right:3%}.card strong{margin:6px 0;font-size:21px}.card p,.card small{font-size:14px}.split{margin-top:10px;padding-top:9px}.panel,.card,details{padding:16px;border-radius:17px}.charthead{flex-wrap:wrap;gap:6px}.entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.entry button{grid-column:span 2;padding:4px}.entry button:after{content:' 삭제'}dialog{padding:14px}.sticky{bottom:-14px}.bar{padding:10px}.bar select{width:100%}td,th{font-size:13px;padding:10px 2px}footer{font-size:13px}.actions button,.actions select{padding-block:9px}h2{font-size:18px}.legend{gap:10px}.card p{max-width:81%}}
+
+#shifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 12px}#verdict{font-weight:bold;color:#203d94;font-size:18px;margin-bottom:5px}#verdict strong{font-size:23px}.cards{margin-top:18px}#chart{overflow-x:auto;scrollbar-width:thin}#chart svg{width:auto;height:286px}.legend .tag:before,.tag:before{background:#667893}.legend .alt:before,.alt:before{background:#285cea}#keyday{font-weight:700;margin-top:18px;padding:10px 14px;background:#fff3ee;color:#97311c;border-radius:10px}#keyday.ok{background:#edf5ff;color:#214da6}#status{margin:10px auto;text-align:center;color:#2352bc}#status:empty{display:none}.saved{border-top:1px solid #d8deeb;padding:14px 0;flex-wrap:wrap}.saved b{overflow-wrap:anywhere}.saved button{font-size:14px}.pick{display:flex;align-items:center;padding:12px 0;border-bottom:1px solid #dce5f5;gap:12px}.pick input{width:20px;height:20px}#modal p,#modal .actions{margin:14px 0}.intro{margin-top:22px}.panel{padding:21px 24px}.plot{margin:4px 0}#chart svg g{cursor:pointer}#chart svg g:focus rect:first-child{stroke:#24499b}#chart svg g:hover rect:first-child{fill:#dbeaff}.card .tag:before{background:#65768c}.card .alt:before{background:#285cea}
+@media(max-width:700px){#shifts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#shifts input{padding:8px;width:100%}#shifts label{min-width:0}.panel{padding:14px}.brand{font-size:18px}.brand svg{width:29px}nav button{padding:8px;font-size:13px}nav{gap:4px}.brand span{display:none}.charthead button{font-size:13px}.intro h1{font-size:22px}#verdict{font-size:16px}.weather{width:55px}}
+#schedule th:first-child,#schedule td:first-child{text-align:left}#schedule th:nth-child(2),#schedule td:nth-child(2){text-align:right}#schedule small{display:block}#schedule .short{color:#b13219;background:#fff0ea}#schedule .caution{color:#895000;background:#fff7dc}#schedule td,#schedule th{padding:11px 8px}#shifts{grid-template-columns:1fr 1fr auto;align-items:end}.charthead button{flex-shrink:0}@media(max-width:600px){#shifts{grid-template-columns:1fr 1fr}#shifts button{justify-self:start}#schedule td,#schedule th{padding:9px 4px}}
+#shifts,#schedule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#goal{max-width:100%}
+#shifts input{display:block;width:100%;margin-top:4px}#schedule{margin:14px 0}
+.choice{padding:17px 18px 12px;background:#f8faff;border-radius:18px;border:1px solid #e0e7f8;overflow-wrap:anywhere}
+.choice small{display:block;margin-top:9px;font-size:13px}
+.big{font-size:26px;font-weight:800;letter-spacing:-1px}
+.mark{font-size:14px;font-weight:700}.choice.bad{background:#fff4ef;border-color:#f7dfd4}
+.bad .mark,.bad .big{color:#a53318}.care{background:#fffaed;border-color:#f2dfaa}.care .mark,.care .big{color:#815109}
+.fine .mark,.fine .big{color:#194abd}.how,.end{border-top:1px solid #1e396e20;margin-top:13px}.how{font-size:15px}.end{display:flex;justify-content:space-between;padding-top:10px;font-size:14px;flex-wrap:wrap}
+.guide{background:#edf3ff;border-radius:12px;padding:12px 16px;font-size:14px;color:#244373;margin-bottom:9px}
+#goal{display:block}.charthead{flex-wrap:wrap}.charthead label{min-width:0;max-width:100%}
+@media(max-width:750px){#schedule{grid-template-columns:1fr}#shifts{grid-template-columns:1fr 1fr;gap:8px}#shifts label:first-child{grid-column:1/-1}#shifts input{font-size:14px;padding:8px 3px}.choice{padding:14px}#goal{width:100%}#schedule .big{font-size:22px}.intro,.charthead{align-items:flex-start}.charthead label,.actions select{max-width:100%} .panel,.intro,dialog,main{min-width:0;overflow-wrap:anywhere} .bar,.row{flex-wrap:wrap} .entry select, .entry input,.grid input{max-width:100%}}
+
+[hidden]{display:none!important}
+main,nav{max-width:1040px}body{background:#f4f7fd;font-variant-numeric:tabular-nums}
+.intro{margin:28px auto 18px}.intro .muted{font-size:15px}.focus{padding:22px 28px}
+.pickgoal{display:flex;align-items:center;gap:12px;color:#53637e}.pickgoal select{color:#173979;background-color:#f7faff}
+#verdict{margin:16px 0 12px;padding:14px 18px;background:#ebf2ff;border-radius:12px;color:#173e9f;font-size:19px;overflow-wrap:anywhere}
+#verdict.error,#adjustError,#error,#message{color:#af2916}#verdict.error{background:#fff1eb}
+[aria-invalid=true]{border:2px solid #cb4625;background-color:#fff5f1}
+#schedule{display:block;margin:0 0 12px}
+#schedule table{table-layout:fixed;font-size:16px}#schedule th,#schedule td{text-align:right;padding:13px 9px;vertical-align:middle;overflow-wrap:anywhere;line-height:1.5}
+#schedule th:first-child,#schedule td:first-child{text-align:left;width:20%}#schedule thead th{font-weight:600;font-size:14px;background:#f7f9fc}
+#schedule th:nth-child(2){width:23%}
+#schedule small{font-size:14px;font-weight:400}#schedule td strong{font-size:18px}#schedule .neg{color:#b32b17}#schedule .pos{color:#076853}#schedule .warm{color:#945005}
+#schedule tr.best{background:#effaf6}#schedule .status{display:block;font-size:14px;font-weight:700}#schedule .hint{margin-top:8px;color:#455575;font-size:14px}
+#shifts{margin:16px 0 6px}#shifts input,.shiftCount input{margin-top:0;font-size:16px;width:100%;min-width:0}
+.shiftCount{border-top:1px solid #e1e8f4;padding-top:16px;margin-top:16px;display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:center}
+#countText{font-size:16px}#countText b{color:#1e50bd}#countText small{display:block;margin-top:4px}#more .panel{box-shadow:none;padding:4px 0;border:0}#more{overflow-wrap:anywhere}
+#more[open] summary:after{content:'−'}#more details:not([open]) summary:after{content:'＋'}
+#adjustError:empty{display:none}#error{background:white;overflow-wrap:anywhere}
+#entries .entry{align-items:end}
+@media(max-width:760px){.focus{padding:14px}.pickgoal{display:grid;gap:5px;width:100%}#schedule table{font-size:14px}
+#schedule th,#schedule td{padding:10px 3px;letter-spacing:-.04em}
+#schedule small,#schedule .status,#schedule thead th{font-size:13px}#schedule td strong{font-size:15px}
+#schedule th:first-child,#schedule td:first-child{width:21%}#schedule th:nth-child(2){width:27%}
+#schedule thead th:nth-child(3){width:24%}#schedule .endcol{display:none}#schedule .endnote{display:block}
+#shifts{grid-template-columns:repeat(2,minmax(0,1fr))}#shifts label:first-child{grid-column:1/-1}
+.shiftCount{grid-template-columns:1fr;gap:10px}#verdict{font-size:17px;padding:11px}.intro .muted{font-size:14px}
+#shifts input{font-size:14px;padding:8px 3px}#schedule .hint{font-size:14px}#more{padding:15px}}
+@media(min-width:761px){#schedule .endnote{display:none}}
+#importer,#calendarBox{max-width:min(94vw,630px);overflow-wrap:anywhere}#importer h3{font-size:17px;margin:20px 0 6px}#importer small,#calendarBox .muted,#importer .muted{font-size:14px;color:#4c5e76}.filezone{border-radius:15px;background:#f0f5ff;padding:14px;margin:12px 0}.filezone input{max-width:100%;margin:7px 0;height:auto;padding:10px}#importer .row,.calrow,#calendarBox .actions{flex-wrap:wrap}#importer label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px;font-size:15px;color:#183252;padding:9px 5px;cursor:pointer}#importer input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:#225ad3}#monthList{display:flex;gap:7px;flex-wrap:wrap}#monthList label{background:#f1f5fa;border-radius:9px}#groupList label{border-bottom:1px solid #dee6ef}#groupList b{margin-left:auto;white-space:nowrap}#mean{font-weight:750;color:#184ec0;margin-bottom:10px}#meanErr{color:#ac3815;font-size:14px}#importer .sticky{bottom:0;padding:12px 0;background:white}#calendarBtn{font-size:14px;padding:7px 12px}#calendarBtn:disabled,#useMean:disabled{opacity:.6;cursor:default}.calrow{margin-top:12px;display:flex;justify-content:flex-end}#calendarBox input{width:100%}#importer button,#calendarBox button{white-space:normal}#ledgerStart{color:#1e51bf}#importNote{color:#284a85;font-weight:600}@media(max-width:700px){.intro .actions{flex-wrap:wrap}.intro .actions #ledgerStart{width:100%}#calendarBox .actions{flex-direction:column;align-items:stretch}}
+#icsBox{max-width:min(94vw,540px)}#icsBox input{height:auto;max-width:100%}#icsBox label{min-width:0;display:block}#icsBox select{display:block;width:100%}#form>button{margin-bottom:9px}
+.plan-note{font-size:15px;margin:10px 0 13px;color:#425672}
+#schedule tbody th b{display:flex;gap:6px;align-items:center;color:#182e55;font-size:17px;white-space:nowrap;letter-spacing:-.045em}
+#schedule .opt{display:inline-flex;align-items:center;justify-content:center;background:#e0eaff;color:#1649b8;border-radius:6px;min-width:23px;height:23px;letter-spacing:0;font-size:15px}
+#schedule tbody th small{color:#4a6079;font-weight:500;margin-top:3px}
+@media(max-width:760px){#schedule th:first-child{width:26%}#schedule th:nth-child(2){width:25%}#schedule thead th:nth-child(3){width:23%}
+#schedule tbody th b{font-size:14px;gap:3px;letter-spacing:-.06em}#schedule tbody th small{font-size:13px;letter-spacing:-.06em}
+#schedule .opt{font-size:13px;min-width:16px;height:19px;border-radius:4px}.plan-note{font-size:14px}}
+@media(max-width:354px){#schedule tbody th b{white-space:normal;flex-wrap:wrap}#schedule tbody th small{font-size:12px}}
+.intro{gap:16px;margin-bottom:20px}.intro h1{margin:0 0 6px}.intro .muted{margin:0;line-height:1.55}.start-actions{flex-shrink:0}
+.start-actions button{min-height:46px;font-size:15px;padding-inline:17px}.intro .start-actions #ledgerStart{width:auto}
+#examples{padding:16px 20px;background:#edf3ff;border:1px solid #d6e2fa;border-radius:18px;color:#243958}
+.example-top,.example-title,.example-options,#planStrip,#grantCompare{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.example-title{font-size:16px;letter-spacing:-.04em;font-weight:800;color:#244fbc;gap:8px;margin-right:10px}
+.example-dot{border:4px solid #cadcff;width:15px;height:15px;border-radius:50%;background:#295ed6}
+.example-options{gap:7px}.example-options button{padding:8px 13px;border-radius:10px;background:#fff;border:1px solid #cfdbef;color:#374d70;font-size:15px;line-height:1.45}
+.example-options button[aria-pressed=true]{color:white;background:#21499e;border-color:#21499e}
+.example-options button[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+.example-body p{font-size:15px;margin:10px 0 0;line-height:1.6;color:#344b70}
+#planStrip{margin:14px 0 17px;gap:6px 10px}
+#dataLabel{font-size:14px;color:#2851a8;background:#e4ecfc;padding:3px 9px;border-radius:7px}
+#planStrip p{margin:0;font-size:14px;color:#475c7a;flex:1 1 430px}
+#seeExamples,#backToPlan{font-size:14px;color:#244fbc;text-decoration:underline;padding:4px 0}
+#backToPlan{margin-top:8px}#grantCompare{margin-top:10px;gap:9px}
+#grantCompare span{font-size:15px;flex:1 1 225px;border-radius:10px;padding:10px 13px;background:#fff}
+#grantCompare b{color:#076853;margin-left:6px}#grantCompare span+span b{color:#a93420}
+#examples[hidden]+#planStrip #dataLabel{color:#056257;background:#dff4ec}
+@media(max-width:940px){.intro{align-items:flex-start;flex-direction:column}.start-actions{width:100%}}
+@media(max-width:620px){.intro{margin:18px auto 16px;gap:12px}.intro .start-actions{display:grid;grid-template-columns:1.28fr 1fr;gap:7px}
+.start-actions button{font-size:14px;padding:9px 3px;min-height:43px}
+#examples{padding:13px 12px;border-radius:14px}.example-title{font-size:15px}.example-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.example-options button{font-size:14px;padding:8px 5px;text-wrap:balance;letter-spacing:-.045em}.example-body p{font-size:14px;margin-top:8px}
+#planStrip{margin:12px 0;align-items:baseline}#planStrip p{flex-basis:100%;order:3}#seeExamples{margin-left:auto}#grantCompare span{font-size:14px;padding:7px 9px}}
+</style></head><body>
+<header><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><circle cx="29" cy="12" r="9" fill="#ffbe44"/><path fill="#3869eb" d="M10 33a9 9 0 0 1-1-18 11 11 0 0 1 21 3 7.6 7.6 0 0 1 0 15Z"/><path d="M14 22v3m8-3v3" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>텅장예보 <span>v2.5.1</span></div><div class="actions"><button onclick="historyView()">내 기록</button></div></nav></header>
+<main><div id="status" role="status"></div>
+<section class="row intro"><div><h1>알바, 예정대로 그만둬도 될까?</h1><p class="muted">앞으로 낼 돈과 알바비를 비교해 몇 번 더 일해야 할지 확인해 보세요.</p></div>
+<div class="actions start-actions"><button type="button" class="primary" onclick="edit()">내 조건으로 시작하기</button><button type="button" id="ledgerStart">가계부 가져오기</button></div></section>
+<section id="examples" aria-label="예시로 체험하기">
+<div class="example-top"><div class="example-title"><span class="example-dot" aria-hidden="true"></span>예시로 체험하기</div>
+<div class="example-options" role="group" aria-label="예시 선택">
+<button id="rentExample" aria-pressed="true">월세와 등록금을 내야 한다면?</button>
+<button id="grantExample" aria-pressed="false">장학금 입금이 늦어진다면?</button></div></div>
+<div class="example-body" aria-live="polite"><p id="demoHelp"></p><div id="grantCompare" hidden></div></div>
+<button class="plain" id="backToPlan" hidden>내 계획으로 돌아가기</button></section>
+<div id="planStrip"><b id="dataLabel">예시 데이터</b><p id="period"></p><button type="button" class="plain" id="seeExamples" hidden>예시 보기</button></div>
+
+<section class="panel focus">
+<div class="row charthead"><h2>납부일별 비교</h2><label class="pickgoal">어느 지출까지 볼까요?<select id="goal" aria-label="역산 기준 지출"></select></label></div>
+<div id="verdict" role="status"></div>
+<p class="plan-note" id="planNote"></p><div id="schedule"></div><div class="calrow"><button id="calendarBtn">선택한 납부일을 캘린더에 담기</button></div>
+<form id="shifts" novalidate>
+<label>더 일해서 받을 총액 (원)<input type="number" min="0" max="9999999999" required id="rate"></label><label>A안 입금일<input type="date" id="payday" required></label><label>B안 입금일<input id="paydayB" type="date" required></label>
+</form>
+<p class="muted">이미 받기로 한 알바비는 두 번 더하지 마세요. 납부일에는 출금을 먼저 계산해요.</p>
+<div class="shiftCount"><label>한 번 일할 때 받는 돈 (원)<input type="number" id="unit" min="1" max="9999999999" placeholder="선택 · 실수령액"></label><div id="countText" aria-live="polite"></div></div>
+</section>
+<details id="more"><summary>그래프와 다른 조건 비교</summary>
+<section class="panel"><div class="row charthead"><h2>기본 계획과 조건 하나 비교하기</h2><div class="legend"><span class="tag">기본 계획</span><span class="tag alt" id="alt"></span></div></div>
+<div class="bar"><label for="mode">비교 조건</label><select id="mode"><option value="shift">A안 입금 반영</option><option value="work">한 달 더 일하기</option><option value="cost">월 생활비 바꾸기</option><option value="maybe">예상 입금 반영하기</option></select><span id="setting"></span><b id="delta"></b></div>
+<p id="adjustError" role="alert"></p><div id="graph"><div id="keyday"></div><p class="muted">단위 만 원 · 빨강은 부족액 · 막대를 누르면 정확한 금액이 표시돼요. 옆으로 넘겨 전체 내역을 보세요.</p><div class="plot"><div id="chart"></div><div id="tip" hidden></div></div>
+<p class="muted" id="reason"></p></div></section>
+<div class="cards" id="cards" aria-live="polite"></div><details><summary>입출금 내역과 잔액 확인</summary><div id="ledger"></div></details></details>
+<details><summary>계산 기준</summary><ul><li>시작일의 거래 전 잔액에서 출발합니다. 생활비는 매월 지정일에 한 번 빠지고 알바비는 마지막 알바비 입금일까지 매월 들어옵니다. 짧은 달에는 말일을 적용합니다.</li><li>같은 날에는 출금을 먼저 처리합니다. 매 거래 직후 잔액이 0원 미만이면 부족, 0원 이상이면서 비상금보다 적으면 주의로 표시합니다. 그래프는 거래 직후 잔액을 순서대로 보여줍니다. 같은 날 거래가 여러 개면 막대도 여러 쌍입니다.</li><li>입금이 확정되지 않은 장학금과 환급은 기본·A·B에서 제외합니다. 예상 입금은 해당 비교 조건에서만 더합니다. 한 달 더 일하면 마지막 알바비 입금일의 다음 달에 같은 금액을 한 번 받는 것으로 계산합니다. 기간 밖 거래는 제외합니다.</li><li>금액은 원화 기준입니다. 적금은 실제 사용할 수 있는 만기일에만 입금으로 등록하세요. 입력하지 않은 지출은 반영되지 않습니다.</li></ul></details>
+<footer>내 기록은 이 브라우저를 쓰는 누구나 볼 수 있어요. 공용 기기에서는 저장하지 마세요. <button class="plain" onclick="el('notes').showModal()">패치노트</button></footer></main>
+<dialog id="notes"><div class="row"><h2>텅장예보 v2.5.1</h2><button onclick="el('notes').close()">닫기</button></div><ul><li>가상 가계부를 엑셀로 내려받고 같은 파일로 생활비를 계산할 수 있어요.</li><li>월세·등록금과 장학금 예시를 구분하고 내 조건을 적용하면 예시 안내를 숨겨요.</li><li>가계부 CSV·XLSX에서 분류별 월평균을 구해 월 생활비에 반영해요.</li><li>선택한 납부일을 Google 캘린더에서 열거나 일정 파일로 받아요.</li><li>‘그만두자’와 ‘계속하자 A·B’로 선택지를 구분하고, 받는 돈과 두 입금일의 차이를 표 위에 표시해요.</li><li>한 번 일할 때 실제로 받는 돈으로 필요한 근무 횟수를 계산해요.</li><li>다른 지출을 고쳐도 금액과 입금일을 유지해요.</li><li>항목명과 금액을 다시 검사하고, 입력을 고칠 때까지 잘못된 결과는 숨겨요.</li></ul></dialog>
+<dialog id="editor"><form id="form" novalidate><div class="row"><h2>내 조건 입력</h2><button type="button" onclick="el('editor').close()">취소</button></div><p class="muted" id="desc">예정대로 그만둘 때의 조건을 적어 주세요. 현재 쓸 수 있는 금액과 남은 정기 알바비를 입력하세요. 환급 신청일과 입금일은 달라요. 지급일 미정인 돈은 넣지 마세요. 알바비가 없다면 0원을 입력하세요.</p><button id="ledgerEdit" type="button">가계부에서 월 생활비 가져오기</button> <button id="icsOpen" type="button">캘린더 일정 가져오기</button><div id="fields" class="grid"></div><div class="row"><b>날짜가 정해진 입출금 · 항목명 24자 이내</b><button type="button" onclick="add()">＋ 추가</button></div><div id="entries"></div><div class="sticky"><p id="error" role="alert"></p><div class="actions"><button type="button" onclick="clearRows()">일회성 내역 비우기</button><button class="primary">예보 다시 보기</button></div></div></form></dialog>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button onclick="el('modal').close()">닫기</button></div><div id="content"></div><p id="message" role="alert"></p></dialog>
+<script>
+const el=id=>document.getElementById(id), won=n=>n.toLocaleString('ko-KR')+'원', fmt=d=>+d.slice(5,7)+'월 '+ +d.slice(8)+'일', iso=d=>d.toISOString().slice(0,10), day=d=>Date.parse(d)/86400000, date=n=>iso(new Date(n*86400000)), escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function month(d,n,k=+d.slice(8)){let y=+d.slice(0,4),m=+d.slice(5,7)-1+n;return iso(new Date(Date.UTC(y,m,Math.min(k,new Date(Date.UTC(y,m+1,0)).getUTCDate()))))}
+const base={start:'2027-02-01',end:'2027-03-05',cash:600000,reserve:100000,cost:0,due:1,pay:0,last:'2027-02-05',rows:[['지출','월세','2027-02-10',300000],['지출','등록금','2027-02-25',450000]]}
+const demos=[base,{...base,rows:[...base.rows,['예상 입금','장학금','2027-02-22',300000]]}]
+let p,mode,altCost,delayDays,A,B,events,title
+function calculate(p,mode,altCost,delayDays,shift=plan){
+ let list=[],put=(d,name,x,y=x)=>{if(d>=p.start&&d<=p.end&&(x||y))list.push({d,name,x,y})}
+ for(let i=0;i<=6;i++){
+ let due=month(p.start,i,p.due),pay=month(p.start,i,+p.last.slice(8))
+ put(due,'생활비',-p.cost,mode==='cost'?-altCost:-p.cost)
+ if(pay<=p.last)put(pay,'알바비',p.pay)
+ }
+ if(mode==='shift')put(shift.d,'연장 근무분',0,shift.amount)
+ if(mode==='work')put(month(p.last,1),'연장 근무분',0,p.pay)
+ for(let [kind,name,d,n] of p.rows){
+ if(kind==='예상 입금'){if(mode==='maybe')put(date(day(d)+delayDays),name+' (예상)',0,n)}
+ else put(d,name,kind==='지출'?-n:n)
+ }
+ list.sort((a,b)=>a.d.localeCompare(b.d)||Number((a.x||a.y)>0)-Number((b.x||b.y)>0))
+ function run(key){
+ let bal=p.cash,min=bal,low=p.start,first=null,recover=null,warn=bal<p.reserve?p.start:null
+ for(let e of list){let prev=bal;bal+=e[key];e[key+'bal']=bal
+ if(bal<min){min=bal;low=e.d}
+ if(!first&&bal<0)first={d:e.d,prev,name:e.name,amount:-e[key],lack:-bal}
+ if(first&&!recover&&bal>=0)recover=e.d
+ if(!warn&&bal<p.reserve)warn=e.d
+ }
+ return {min,low,first,recover,warn,end:bal}
+ }
+ return [run('x'),run('y'),list]
+}
+function weather(rain){
+return `<svg class="weather" viewBox="0 0 140 126" aria-hidden="true">
+${rain?'<path d="M42 89l-6 14m30-9-7 17m32-22-6 14" stroke="#6490eb" stroke-width="8" stroke-linecap="round"/>':'<g stroke="#ffb526" stroke-width="6" stroke-linecap="round">'+Array.from({length:10},(_,i)=>'<path transform="rotate('+36*i+' 76 59)" d="M76 9v-7"/>').join('')+'</g><circle cx="76" cy="59" r="39" fill="#ffbe33"/><circle cx="73" cy="55" r="36" fill="#ffd35a"/>'}
+<g transform="${rain?'translate(0 0)':'translate(5 12) scale(.72) translate(4 45)'}"><path fill="${rain?'#889bce':'#b9d5fb'}" d="M38 86a22 22 0 0 1-1-44 33 33 0 0 1 64 0 22 22 0 0 1 0 44Z"/><path fill="${rain?'#acbff0':'white'}" d="M38 80a21 21 0 0 1-2-42 33 33 0 0 1 64 0 21 21 0 0 1 0 42Z"/></g>
+<g stroke="#273556" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(${rain?0:7} 0)"><path d="M53 49v6m32-6v6"/><path stroke-width="3.5" d="${rain?'M63 65q6-8 12 0':'M63 58q6 9 12 0'}"/></g></svg>`}
+function card(a,b){
+let f=a.first
+return `<article class="card ${f?'':a.warn?'warn':'good'}">${weather(f||a.warn)}<div><span class="tag ${b?'alt':''}">${b?title:'기본 계획'}</span>
+<strong>${f?fmt(f.d)+' · '+won(f.lack)+' 부족':a.warn?'비상금 사용 주의':'잔액 부족 없음'}</strong>
+<p>${f?escapeText(f.name)+' '+won(f.amount)+' 출금'+(a.recover?' · '+fmt(a.recover)+' 회복':' · 종료일까지 미회복'):'최저 잔액 '+won(a.min)+' · '+fmt(a.low)}</p>
+<small>${f?'출금 직전 '+won(f.prev)+' · 최대 부족액 '+won(-a.min):'기간 내 모든 지출을 감당할 수 있어요.'}</small>
+${p.reserve?'<small>비상금 '+won(p.reserve)+(a.warn?' · '+fmt(a.warn)+'부터 기준 미달 발생':' 유지')+'</small>':''}
+<div class="split"><span>종료일 잔액 <b>${won(a.end)}</b></span></div></div></article>`}
+let plan={}
+function requiredFunds(p,rows,limit){
+ const points=[{d:p.start,b:p.cash},...rows.map(e=>({d:e.d,b:e.ybal}))]
+ let low=points.reduce((a,x)=>Math.min(a,x.b),p.cash)
+ const first=points.find(x=>x.b<limit)
+ return {amount:Math.max(0,limit-low),due:!first?null:first.d===p.start?'before':date(day(first.d)-1)}
+}
+const compact=n=>n===0?'0원':n%10000===0?(n/10000).toLocaleString('ko-KR')+'만 원':won(n)
+const shortDay=d=>Number(d.slice(5,7))+'/'+Number(d.slice(8))
+const deadline=d=>d==='before'?'시작 전':d?shortDay(d)+'까지':''
+const amountCell=(need,accent)=>need.amount?'<b class="'+accent+'">'+compact(need.amount)+'</b><small>'+deadline(need.due)+'</small>':'<b>0원</b>'
+function drawSchedule(){
+ const goals=el('goal'),bDate=el('paydayB').value
+ const scenarios=[{d:p.start,amount:0},plan,{...plan,d:bDate}].map(x=>calculate(p,'shift',0,0,x))
+ const pays=rows=>rows.filter(e=>e.x<0)
+ const options=pays(scenarios[0][2]), current=goals.value
+ goals.innerHTML=options.map((e,i)=>'<option value="'+i+'">'+fmt(e.d)+' '+escapeText(e.name)+' · '+won(-e.x)+'</option>').join('')||'<option value="0">종료일</option>'
+ goals.selectedIndex=current!==''&&options[+current]?+current:Math.max(0,options.length-1)
+ const i=goals.selectedIndex,target=options[i]
+ el('calendarBtn').disabled=!target
+ const label=target?fmt(target.d)+' '+target.name:'종료일'
+ const results=scenarios.map(([_,sum,rows],k)=>{
+ const at=pays(rows)[i],prefix=at?rows.slice(0,rows.indexOf(at)+1):rows
+ return {balance:at?at.ybal:sum.end,pay:requiredFunds(p,prefix,0),safe:requiredFunds(p,prefix,p.reserve),fail:prefix.find(e=>e.ybal<0),end:sum.end}
+ })
+ const [base,a,b]=results
+ const verdict=!target?'등록한 지출이 없어요. 내 조건으로 시작하기에서 추가하세요.':
+ !base.pay.amount?(base.safe.amount?'예정대로 그만둬도 납부 가능해요. 비상금은 '+compact(base.safe.amount)+' 모자라요.':'예정대로 그만둬도 비상금을 지키며 낼 수 있어요.'):
+ !plan.amount?'예정대로 그만두면 '+compact(base.pay.amount)+' 부족해요.':
+ (!a.pay.amount&&!b.pay.amount?'두 입금일 모두 납부할 수 있어요.':
+ !a.pay.amount?shortDay(plan.d)+'에 받는 A만 납부 가능해요. '+shortDay(bDate)+'에 받는 B는 '+compact(b.pay.amount)+' 부족해요.':
+ !b.pay.amount?shortDay(bDate)+'에 받는 B만 납부 가능해요. '+shortDay(plan.d)+'에 받는 A는 '+compact(a.pay.amount)+' 부족해요.':
+ '두 입금일 모두 부족해요. A는 '+compact(a.pay.amount)+', B는 '+compact(b.pay.amount)+' 더 필요해요.')
+ el('verdict').textContent=verdict
+ el('planNote').textContent=target?(plan.amount?'A와 B는 같은 알바를 더 해서 받는 '+compact(plan.amount)+'의 입금일만 달라요.':'더 일해서 받을 금액이 0원이라 세 선택지의 잔액이 같아요.'):''
+ el('planNote').hidden=!target
+ const rowLabels=['그만두자','계속하자 <span class="opt">A</span>','계속하자 <span class="opt">B</span>']
+ const cols=results.map(({balance,pay,safe,fail,end},k)=>{
+ const when=['예정일에 종료',shortDay(plan.d)+' 입금',shortDay(bDate)+' 입금'][k]
+ const status=fail?'부족':'납부 가능'
+ return '<tr class="'+(target&&!pay.amount?'best':'')+'"><th scope="row"><b>'+rowLabels[k]+'</b><small>'+when+'</small></th><td class="'+(pay.amount?'neg':'pos')+'"><strong>'+compact(balance)+'</strong><span class="status">'+(target?status:'잔액')+'</span></td><td>'+amountCell(pay,'neg')+'</td><td>'+amountCell(safe,'warm')+'</td><td class="endcol">'+compact(end)+'</td></tr>'
+ }).join('')
+ const first=base.fail?'예정대로 그만두면 '+fmt(base.fail.d)+' '+escapeText(base.fail.name)+'에서 처음 '+compact(-base.fail.ybal)+' 부족해요. ':''
+ el('schedule').innerHTML='<table aria-label="납부일별 계획 비교"><thead><tr><th scope="col">알바 선택지</th><th scope="col">'+(target?'납부 직후':'종료일')+' 잔액</th><th scope="col">납부에<br>필요한 돈</th><th scope="col">비상금까지<br>필요한 돈</th><th scope="col" class="endcol">종료일 잔액</th></tr></thead><tbody>'+cols+'</tbody></table><div class="hint endnote">종료일 잔액 · 그만두자 '+compact(base.end)+' / 계속하자 A·B '+compact(a.end)+'</div><div class="hint">'+first+'필요한 돈은 앞선 지출까지 포함해 한 번에 더 받을 최소액이에요. 두 금액은 더하지 않아요.</div>'
+ const per=+el('unit').value
+ const count=need=>!need.amount?'0회':Math.ceil(need.amount/per).toLocaleString('ko-KR')+'회 ('+deadline(need.due)+' 입금)'
+ const eligible=need=>!need.amount?'':[[plan.d,'A'],[bDate,'B']].filter(([d])=>need.due!=='before'&&d<=need.due).map(v=>v[1]).join('·')
+ let c=el('countText')
+ c.innerHTML=!target?'지출을 입력하면 필요한 근무 횟수를 볼 수 있어요.':!per?'기존 알바를 몇 번 더 해야 할까요? <small>1회 실수령액을 입력하면 예정대로 그만둘 때의 부족액으로 계산해요.</small>':
+ '납부까지 <b>'+count(base.pay)+'</b> · 비상금까지 <b>'+count(base.safe)+'</b><small>예정된 종료일보다 더 일할 최소 횟수예요. '+(base.pay.amount?(eligible(base.pay)?'입금 기한을 맞출 수 있는 안은 '+eligible(base.pay)+'예요.':'두 입금일 모두 늦어요. 횟수를 늘려도 제때 낼 수 없어요.'):'')+' 위 표의 총액은 직접 입력한 값이에요.</small>'
+}
+function invalid(field,msg){
+ field.setAttribute('aria-invalid','true')
+ return msg
+}
+function numberError(f,label,optional=false){
+ f.removeAttribute('aria-invalid')
+ if(optional&&!f.value&&!f.validity.badInput)return ''
+ if(!/^\d+$/.test(f.value)||Number(f.value)<Number(f.min)||Number(f.value)>Number(f.max))
+ return invalid(f,label+' 항목은 '+Number(f.min).toLocaleString('ko-KR')+'~'+Number(f.max).toLocaleString('ko-KR')+(f.id==='adjust'&&mode==='maybe'?'일':f.name==='due'?'일':'원')+' 사이의 정수로 입력하세요.')
+ return ''
+}
+function errorForComparison(){
+ const errs=[numberError(el('rate'),'더 일해서 받을 총액'),numberError(el('unit'),'1회 실수령액',true)]
+ for(const k of ['payday','paydayB']){
+ const f=el(k);f.removeAttribute('aria-invalid')
+ if(!f.value||f.value<p.start||f.value>p.end)errs.push(invalid(f,(k==='payday'?'A':'B')+'안 입금일을 '+p.start+'부터 '+p.end+' 사이로 입력하세요.'))
+ }
+ return errs.find(Boolean)||''
+}
+el('goal').onchange=render
+el('unit').oninput=render
+el('more').ontoggle=()=>{if(el('more').open&&!el('graph').hidden)draw()}
+function controls(){
+ mode=el('mode').value
+ el('setting').innerHTML=mode==='shift'?'':mode==='work'?'연장 근무분 '+fmt(month(p.last,1))+' · '+won(p.pay):mode==='cost'?'<label>월액 <input type="number" id="adjust" min="0" max="9999999999" value="'+Number(altCost)+'"> 원</label>':'<label>입금 지연 <input id="adjust" type="number" min="0" max="180" value="'+Number(delayDays)+'"> 일</label>'
+ if(el('adjust'))el('adjust').oninput=render
+ render()
+}
+function render(){
+ const error=errorForComparison()
+ el('period').textContent=p.start+' – '+p.end+' · 시작 잔액 '+won(p.cash)+' · 비상금 '+won(p.reserve)+' · 월 생활비 '+won(p.cost)
+ el('verdict').classList.toggle('error',!!error)
+ el('planNote').hidden=el('schedule').hidden=el('more').hidden=el('countText').hidden=!!error
+ el('goal').disabled=!!error;el('calendarBtn').disabled=!!error
+ if(error){el('verdict').textContent=error;return}
+ const field=el('adjust'),err=field?numberError(field,mode==='cost'?'월 생활비':'입금 지연'):''
+ el('adjustError').textContent=err
+ for(const k of ['delta','graph','cards','ledger'])el(k).hidden=!!err
+ if(!err&&field){if(mode==='cost')altCost=+field.value;else delayDays=+field.value}
+ plan={d:el('payday').value,amount:+el('rate').value}
+ title={shift:'A안 입금 반영',work:'한 달 더 일하면',cost:'생활비 변경 후',maybe:'예상 입금 포함'}[mode]
+ el('period').textContent=p.start.replaceAll('-','.')+' – '+p.end.replaceAll('-','.')+'  ·  시작 잔액 '+won(p.cash)+'  ·  비상금 '+won(p.reserve)+'  ·  월 생활비 '+won(p.cost)
+ el('alt').textContent=title
+ drawSchedule();if(err)return
+ ;[A,B,events]=calculate(p,mode,altCost,delayDays)
+ el('cards').innerHTML=card(A,false)+card(B,true)
+ let diff=B.end-A.end
+ el('delta').textContent=diff?'종료일 '+(diff>0?'+':'')+won(diff):mode==='maybe'&&!p.rows.some(r=>r[0]==='예상 입금')?'내 조건으로 시작하기에서 예상 입금을 추가하세요.':mode==='work'&&month(p.last,1)>p.end?'연장 근무분이 기간 밖에 있어요.':'종료일 잔액 동일'
+ let f=A.first
+  el('reason').textContent=f?(fmt(f.d)+'에 '+f.name+' 출금으로 잔액이 '+won(f.prev)+'에서 '+won(-f.lack)+'으로 줄어요. '+(A.recover?A.recover===f.d?'당일 입금 후 회복해요.':fmt(A.recover)+' 입금 전까지 '+(day(A.recover)-day(f.d))+'일간 부족해요.':'기간 안에 회복되지 않아요.')):'기본 계획에서 가장 적게 남는 날은 '+fmt(A.low)+'이에요. '+(A.warn?'비상금 기준을 확인하세요.':'')
+ el('ledger').innerHTML='<table><thead><tr><th>날짜</th><th>항목</th><th>기본 잔액</th><th>비교 잔액</th></tr></thead><tbody>'+events.map(e=>'<tr><td>'+e.d.slice(5).replace('-','/')+'</td><td>'+escapeText(e.name)+'<br><small>'+won(e.x)+(e.x!==e.y?' / '+won(e.y):'')+'</small></td>'+[e.xbal,e.ybal].map(n=>'<td class="'+(n<0?'negative':'')+'">'+won(n)+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>항목 아래 금액은 입출금액입니다. 서로 다르면 기본 / 비교 순서로 표시합니다.</small>'
+ draw()
+}
+function draw(){
+ if(!events||el('more').hidden||!el('more').open||el('graph').hidden)return
+ let host=el('chart'),rows=[{d:p.start,name:'시작',xbal:p.cash,ybal:p.cash},...events],n=rows.length
+ let width=Math.max(host.clientWidth,n*104),unit=width/n,vals=rows.flatMap(e=>[e.xbal,e.ybal]),hi=Math.max(...vals,1),lo=Math.min(0,...vals),scale=173/(hi-lo),zero=38+hi*scale
+ let focus=rows.findIndex(e=>e.xbal<0);if(focus<0)focus=rows.findIndex(e=>e.xbal===A.min)
+ let label=(x,y,v,color='#394b67',size=14)=>'<text x="'+x+'" y="'+y+'" font-weight="600" font-size="'+size+'" text-anchor="middle" fill="'+color+'">'+escapeText(String(v))+'</text>'
+ let html='<svg style="width:'+width+'px" width="'+width+'" height="286" role="group" aria-label="거래 직후 잔액, 단위 만 원"><path stroke="#7789a3" stroke-width="2" d="M0 '+zero+'H'+width+'"/>'
+ rows.forEach((e,i)=>{
+ let x=unit*(i+.5),a=e.xbal,b=e.ybal
+ html+='<g data-index="'+i+'" tabindex="0" role="button" aria-label="'+escapeText(fmt(e.d)+' '+e.name+' 기본 '+won(a)+' 비교 '+won(b))+'"><rect x="'+(x-unit/2+2)+'" y="3" width="'+(unit-4)+'" height="280" rx="9" fill="'+(i===focus?(a<0?'#ffe7df':'#eaf1ff'):'transparent')+'"/>'
+ ;[a,b].forEach((v,j)=>{
+ let xx=x+(j?21:-21),color=v<0?'#d74024':j?'#275fe5':'#687993',h=Math.abs(v)*scale
+ let val=Math.abs(v)>=1e8?+(v/1e8).toFixed(1)+'억':Math.abs(v)%10000===0?v/10000:Math.abs(v)<1000?(v<0?'−':'')+'<0.1':+(v/10000).toFixed(1)
+ html+='<rect x="'+(xx-15)+'" y="'+(zero-(v>0?h:0))+'" height="'+Math.max(1,h)+'" width="30" rx="4" fill="'+color+'"/>'+label(xx,zero-v*scale+(v<0?18:-8),val,color,String(val).length>5?12:14)
+ })
+ html+=label(x,252,e.d.slice(5).replace('-','/'))+label(x,273,e.name.length>7?e.name.slice(0,6)+'…':e.name,i===focus&&a<0?'#b13219':'#425673',13)+'</g>'
+ })
+ host.innerHTML=html+'</svg>'
+ function inspect(i){let e=rows[i],box=el('keyday');box.className=e.xbal>=0&&e.ybal>=0?'ok':'';box.textContent=fmt(e.d)+' '+e.name+'  ·  기본 '+won(e.xbal)+'  /  비교 '+won(e.ybal)}
+ inspect(focus);host.scrollLeft=Math.max(0,unit*(focus+.5)-host.clientWidth/2)
+ host.querySelectorAll('g').forEach(g=>{g.onfocus=g.onclick=()=>inspect(+g.dataset.index);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}})
+}
+const names={start:'시작일',end:'종료일 (최대 6개월)',cash:'시작 잔액 (원)',reserve:'남겨 둘 비상금 (원)',cost:'월 생활비 (원)',due:'매월 출금일 (1~31)',pay:'정기 알바비 (원)',last:'마지막 알바비 입금일'}
+function input(k,v,type='number',max=9999999999){return '<input required name="'+k+'" type="'+type+'" '+(type==='date'?'min="1900-01-01" max="2100-12-31"':'min="'+(k==='due'||k==='amount'?1:0)+'" max="'+max+'"')+' value="'+escapeText(String(v))+'">'}
+function edit(){
+ el('desc').textContent=(sampleIndex===null?'':'예시 금액과 일정을 본인 상황에 맞게 수정해 주세요. ')+'이미 받을 알바비는 정기 알바비에만 적고, 지급일이 미정인 환급금은 제외하세요. 정기 알바비가 없으면 0원을 입력하세요.'
+ el('fields').innerHTML=Object.keys(names).map(k=>'<label>'+names[k]+input(k,p[k],typeof p[k]==='string'?'date':'number',k==='due'?31:9999999999)+'</label>').join('')
+ clearRows();p.rows.forEach(add);el('error').textContent='';el('editor').showModal();el('editor').scrollTop=0
+}
+function clearRows(){el('entries').replaceChildren()}
+function add(row=['지출','',el('form').elements.start.value,'']){
+ if(el('entries').children.length>=100){el('error').textContent='한 계획에 일회성 입출금은 최대 100개까지 입력할 수 있어요.';return}
+ let e=document.createElement('div');e.className='entry'
+ e.innerHTML='<label>구분<select>'+['지출','확정 입금','예상 입금'].map(k=>'<option '+(row[0]===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>항목<input required maxlength="24" pattern=".*\\S.*" value="'+escapeText(row[1])+'"></label><label>날짜'+input('date',row[2],'date')+'</label><label>금액 (원)'+input('amount',row[3])+'</label><button aria-label="내역 삭제" type="button" onclick="this.parentNode.remove()">×</button>'
+ el('entries').append(e)
+}
+function validateEditor(){
+ const inputs=el('form').querySelectorAll('input')
+ for(const f of inputs) f.removeAttribute('aria-invalid')
+ for(const f of inputs){
+ const label=names[f.name]|| (f.type==='date'?'거래 날짜':'거래 금액')
+ let msg=''
+ if(f.type==='number')msg=numberError(f,label)
+ else if(f.type==='date'&&(!f.value||!f.checkValidity()))msg=invalid(f,label+' 항목에 올바른 날짜를 입력하세요.')
+ else if(f.type==='text'&&(!f.value.trim()||f.value.length>24))msg=invalid(f,'항목명은 공백만 쓰지 말고 1~24자로 입력하세요.')
+ if(msg){el('error').textContent=msg;f.focus();return false}
+ }
+ return true
+}
+el('form').onsubmit=e=>{
+ e.preventDefault()
+ const err=el('error')
+ err.textContent=''
+ if(!validateEditor())return
+ let q={},data=new FormData(e.target)
+ for(let k in names)q[k]=typeof base[k]==='string'?data.get(k):+data.get(k)
+ const entries=[...el('entries').children]
+ q.rows=entries.map(r=>Array.from(r.querySelectorAll('select,input'),(a,i)=>i===3?+a.value:a.value.trim()))
+ if(q.start>=q.end||q.end>month(q.start,6)){err.textContent=invalid(e.target.elements.end,'종료일을 시작일 다음 날부터 6개월 이내로 지정하세요.');return}
+ let outside=q.rows.findIndex(r=>r[2]<q.start||r[2]>q.end)
+ if(outside>=0){let field=entries[outside].querySelector('input[type=date]');err.textContent=invalid(field,q.rows[outside][1]+' 날짜를 계획 기간 안으로 변경하세요.');field.focus();return}
+ const prev=p,oldIndex=el('goal').selectedIndex
+ const dueRows=model=>calculate(model,'shift',0,0,{d:model.start,amount:0})[2].filter(e=>e.x<0)
+ const old=dueRows(prev)[oldIndex],next=dueRows(q)
+ let idx=old?next.findIndex(x=>x.name===old.name&&x.d===old.d):-1
+ if(idx<0&&old&&old.name!=='생활비'&&next.filter(x=>x.name===old.name).length===1)idx=next.findIndex(x=>x.name===old.name)
+ if(idx<0)idx=Math.max(0,next.length-1)
+ el('goal').innerHTML='<option value="'+idx+'">선택한 일정</option>'
+ p=q
+ for(const k of ['payday','paydayB']){let f=el(k);f.min=p.start;f.max=p.end}
+ planBeforeExample=null;setSource(null);el('editor').close();el('status').textContent=''
+ render()
+}
+function loadPlan(q,m){
+ p=q;el('goal').innerHTML='';el('unit').value=demos.includes(q)?50000:'';el('status').textContent=''
+ for(let [k,n] of [['payday',19],['paydayB',28]]){
+ let f=el(k);f.min=p.start;f.max=p.end;f.value=date(Math.min(day(p.end),day(p.start)+n))
+ }
+ el('rate').value=demos.includes(q)?200000:0;altCost=Math.round(q.cost*.9);delayDays=0;el('mode').value=m;controls()
+}
+el('mode').onchange=controls
+let planBeforeExample=null, sampleIndex=0
+function setSource(index){
+ sampleIndex=index
+ const own=index===null
+ el('examples').hidden=own
+ el('seeExamples').hidden=!own
+ el('backToPlan').hidden=own||!planBeforeExample
+ el('dataLabel').textContent=own?'내 계획':'예시 데이터'
+ el('rentExample').setAttribute('aria-pressed',String(index===0))
+ el('grantExample').setAttribute('aria-pressed',String(index===1))
+ el('grantCompare').hidden=index!==1
+ el('demoHelp').textContent=own?'':index===0?'월세 30만 원을 내면 30만 원이 남아요. 등록금 45만 원을 제때 내도록 아래에서 알바비 입금일을 바꿔 보세요.':'2월 25일 등록금을 낼 때 장학금 30만 원이 들어왔는지에 따라 잔액이 달라져요. 아래 알바 비교표는 미확정 장학금을 빼고 계산해요.'
+ if(index===1){
+  const showDay=days=>{
+   const rows=calculate(demos[1],'maybe',0,days,{d:base.start,amount:0})[2]
+   const after=rows.find(e=>e.name==='등록금').ybal
+   return '<span>'+shortDay(rows.find(e=>e.name==='장학금 (예상)').d)+' 입금 시 <b>'+compact(Math.abs(after))+(after<0?' 부족':' 남음')+'</b></span>'
+  }
+  el('grantCompare').innerHTML=showDay(0)+showDay(5)
+ }
+}
+function openExample(index){
+ setSource(index)
+ el('more').open=false
+ loadPlan(demos[index],index===1?'maybe':'shift')
+}
+el('rentExample').onclick=()=>openExample(0)
+el('grantExample').onclick=()=>openExample(1)
+el('seeExamples').onclick=()=>{
+ planBeforeExample=current()
+ openExample(0)
+}
+el('backToPlan').onclick=()=>{if(planBeforeExample)restore(planBeforeExample)}
+el('shifts').onsubmit=e=>e.preventDefault()
+el('shifts').oninput=render
+window.onresize=draw
+openExample(0)
+
+let user=null
+const modal=el('modal'),localKey='tungjang-compare-v23'
+function openBox(title,html){
+ el('modalTitle').textContent=title;el('content').innerHTML=html;el('message').textContent=''
+ if(!modal.open)modal.showModal()
+}
+function say(s){el('message').textContent=s}
+function statusText(s){el('status').textContent=s}
+function current(){
+ return {p,mode,altCost,delayDays,unit:el('unit').value,goal:el('goal').value,fields:['rate','payday','paydayB'].map(k=>el(k).value)}
+}
+function restore(v){
+ if(!v?.p||!Array.isArray(v.p.rows)||v.p.rows.length>100||v.p.rows.some(r=>!Array.isArray(r)||typeof r[1]!=='string'||!r[1].trim()||r[1].length>24)||!Array.isArray(v.fields)||v.fields.length!==3)return say('이 기록은 현재 입력 기준과 맞지 않아 불러올 수 없어요. 원래 기록은 유지됩니다.')
+ planBeforeExample=null;setSource(null);loadPlan(v.p,v.mode);el('unit').value=v.unit||'';altCost=v.altCost;delayDays=v.delayDays
+ ;['rate','payday','paydayB'].forEach((k,i)=>el(k).value=v.fields[i]);el("goal").value=v.goal;controls();if(modal.open)modal.close();statusText('내 계획을 불러왔어요.')
+}
+function localPlans(){return JSON.parse(localStorage.getItem(localKey)||'[]')}
+
+async function historyView(){
+ const uid=user?.uid
+ openBox('내 기록','<p>'+(uid?'로그인 계정의 클라우드 기록 · 저장 시 입력한 금액과 일정이 계정에 보관됩니다.':'게스트 기록 · 이 기기의 같은 브라우저 사용자가 볼 수 있어요. 공용 기기에서는 저장하지 마세요.')+'</p><label>계획 이름<input id="planName" maxlength="40" value="시험 준비 계획"></label><div class="actions"><button class="primary" id="save">현재 계획 저장</button></div><div id="saved">불러오는 중…</div>')
+ let list=el('saved'),save=el('save')
+ save.onclick=async()=>{
+ let name=el('planName').value.trim()
+ if(!name||el('planName').value.length>40)return say('계획 이름은 1~40자로 입력하세요.')
+ const why=errorForComparison()||el('adjustError').textContent
+ if(why)return say(why)
+ let data={name,created:Date.now(),value:current()};save.disabled=true
+ try{
+ localStorage.setItem(localKey,JSON.stringify([{...data,id:crypto.randomUUID()},...localPlans()]))
+ if(list.isConnected)await historyView()
+ }catch{say('계획을 저장하지 못했습니다. 저장 공간이나 접근 권한을 확인하세요.');save.disabled=false}
+ }
+ try{
+ let items=localPlans()
+ if(!list.isConnected||uid!==user?.uid)return
+ list.textContent=items.length?'':'아직 저장한 계획이 없어요.'
+ for(let item of items.sort((a,b)=>b.created-a.created)){
+ let line=document.createElement('div');line.className='row saved'
+ line.innerHTML='<div><b>'+escapeText(item.name)+'</b><br><small>'+new Date(item.created).toLocaleString('ko-KR')+'</small></div><div class="actions"><button>불러오기</button><button>삭제</button></div>'
+ let [get,del]=line.querySelectorAll('button')
+ get.onclick=()=>restore(item.value)
+ del.onclick=async()=>{
+ if(!confirm('이 기록을 삭제할까요?'))return
+ try{localStorage.setItem(localKey,JSON.stringify(localPlans().filter(d=>d.id!==item.id)))
+ if(list.isConnected)historyView()}catch{say('기록을 삭제하지 못했습니다.')}
+ }
+ list.append(line)
+ }
+ }catch{list.textContent='기록을 열지 못했어요. 사이트 저장 권한이나 계정 설정을 확인하세요.'}
+}
+</script><dialog id="importer" aria-labelledby="importTitle">
+<div class="row"><h2 id="importTitle">가계부로 월 생활비 잡기</h2><button onclick="el('importer').close()">닫기</button></div>
+<p>파일은 이 기기에서만 읽어요. 원본과 거래 내역은 저장하지 않고, 선택한 지출의 월평균만 내 조건에 옮겨요.</p>
+<div class="filezone"><label>뱅크샐러드 엑셀 또는 가계부 CSV<input id="ledgerFile" type="file" accept=".xlsx,.csv"></label>
+<div class="row"><small>최대 5MB · 날짜, 타입(구분), 대분류(분류), 금액</small></div><div style="margin-top:12px;border-top:1px solid #ccd9ea;padding-top:12px"><strong>가계부 파일이 없으신가요?</strong><p style="font-size:14px;margin:6px 0 12px">뱅크샐러드 형식을 참고한 가상 거래 165건이에요. 2026년 9~11월 내역 중 10·11월 식비와 교통비를 먼저 보여드려요.</p><div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><button type="button" class="primary" id="tryFile">가상 가계부로 체험</button><a id="sampleLink" download="tungjang-sample.xlsx" style="font-size:14px;color:#1748ac;font-weight:700;padding:9px 0">가상 엑셀 다운로드 ↓</a></div></div></div>
+<p id="importNote" role="status"></p>
+<div id="previewLedger" hidden>
+<h3>어느 달을 평균에 넣을까요?</h3><div id="monthList"></div>
+<p class="muted">거래가 있는 달만 표시해요. 일부 날짜만 있는 달도 한 달로 계산하니 기간을 확인하세요. 3개월 이상이면 양 끝 달은 처음에 뺐어요.</p>
+<h3>매달 반복하는 지출을 골라 주세요</h3><p class="muted">월세·등록금처럼 따로 등록한 지출과 일회성 지출은 빼세요. 원화 지출만 합산하며 환급은 자동으로 차감하지 않아요.</p>
+<div id="groupList"></div>
+<div class="filezone"><div id="mean" role="status"></div><label>월 생활비로 옮길 금액 (원)<input id="meanValue" type="number" min="1" max="9999999999" step="1"></label>
+<small>선택을 바꾸면 평균으로 갱신돼요. 기존 생활비를 대체하며 매월 지정한 출금일에 한 번씩 반영돼요.</small></div>
+<div class="row sticky"><span id="meanErr" role="alert"></span><button id="useMean" class="primary">내 조건에 넣기</button></div></div></dialog>
+<dialog id="calendarBox" aria-labelledby="calTitle"><div class="row"><h2 id="calTitle">납부일 캘린더에 담기</h2><button onclick="el('calendarBox').close()">닫기</button></div>
+<p id="calSummary"></p><label>캘린더에 표시할 제목<input id="calName" maxlength="60" value="납부 일정 확인"></label>
+<p class="muted">Google에서 직접 저장해야 등록돼요. 아래 버튼을 누르면 입력한 제목과 날짜가 Google로 전달돼요. 잔액과 금액은 자동으로 보내지 않아요. 예보를 수정하면 등록한 일정도 직접 변경해 주세요.</p>
+<div class="actions"><button id="saveIcs">일정 파일 받기</button><button class="primary" id="googleDraft">Google 캘린더 열기 ↗</button></div></dialog>
+<dialog id="icsBox"><div class="row"><h2>캘린더 일정 가져오기</h2><button onclick="el('icsBox').close()">닫기</button></div><p>Google 캘린더에서 내보낸 ZIP을 풀고 ICS 파일 하나를 선택하세요. 이 기기에서만 읽어요. 계획 기간 안의 단일 일정만 표시하며 반복·취소 일정은 제외해요. 종일 일정과 한국 시간, UTC를 지원해요.</p><label>일정 파일 (최대 5MB)<input id="icsFile" type="file" accept=".ics"></label><p id="icsNote" role="status"></p><label>가져올 일정<select id="icsPick" style="width:100%;min-width:0"></select></label><p><label>종류<select id="icsKind"><option>지출</option><option>예상 입금</option><option>확정 입금</option></select></label></p><p>금액은 직접 입력해 주세요. 입금이 확실하지 않으면 예상 입금으로 두세요.</p><button id="icsAdd" class="primary">내 조건에 한 건 추가</button></dialog>
+<script src="ledger.js"></script></body></html>
