@@ -21,9 +21,10 @@ function ledgerRows(rows){
    const names=row.map(x=>String(x).replace(/[\s\uFEFF]/g,''));
    const col=(...a)=>names.findIndex(n=>a.includes(n));
    const d=col('날짜','일자','거래일자','거래일','거래날짜'),k=col('구분','타입','유형','거래유형','수입/지출','입출금구분'),g=col('대분류','분류','카테고리','항목'),v=col('금액','거래금액','금액(원)');
-   if([d,k,g,v].every(x=>x>=0))map={d,k,g,v,u:col('화폐','통화')};
+   if([d,k,g,v].every(x=>x>=0))map={width:row.length,d,k,g,v,u:col('화폐','통화')};
    continue
   }
+  if(row.length>map.width&&row.slice(map.width).some(v=>String(v??'').trim())){skip++;continue}
   const val=i=>String(row[i]??'').trim();
   let {d,k,g,v,u}=map;
   if(!(val(k)||val(d)||val(v)))continue;
@@ -170,7 +171,7 @@ apply.onclick=()=>{
 const cal=el('calendarBox'),name=el('calName');
 let start,end;
 el('calendarBtn').onclick=()=>{
- const target=calculate(p,'shift',0,0,{d:p.start,amount:0})[2].filter(e=>e.x<0)[el('goal').selectedIndex];
+ const target=calculate(projection(),'shift',0,0,{d:p.start,amount:0})[2].filter(e=>e.x<0)[el('goal').selectedIndex];
  if(!target||errorForComparison())return;
  start=target.d.replaceAll('-','');end=date(day(target.d)+1).replaceAll('-','');
  el('calSummary').textContent=target.d+' · '+target.name+' (종일)';name.value='납부 일정 확인';cal.showModal()
